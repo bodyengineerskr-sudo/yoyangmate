@@ -22,6 +22,8 @@
   var GEO = 'data/geo/';
   var CFG = window.YOYANGMATE_CONFIG || {};
   var R_EARTH = 6371.0088;
+  /* v1.3.1: 어두운 📞 컬러 이모지 대신 인라인 SVG 전화 아이콘(currentColor — 라이트=흰색) */
+  var TEL_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>';
 
   var state = {
     index: null,
@@ -216,7 +218,8 @@
     var acts = '';
     var tel = phoneHref(r.phone);
     if (tel) {
-      acts += '<a class="' + NB.btnPrimarySm + ' nearby-tel" href="' + esc(tel) + '" data-nearby-tel="1">📞 전화 걸기</a>';
+      acts += '<a class="' + NB.btnPrimarySm + ' nearby-tel" href="' + esc(tel) + '" data-nearby-tel="1">' +
+        '<span class="tel-ico" aria-hidden="true">' + TEL_SVG + '</span>전화 걸기</a>';
     }
     acts += '<a class="' + NB.btnAltSm + ' nearby-map" href="' + esc(mapHref(r)) + '" target="_blank" rel="noopener noreferrer" data-nearby-map="1">' + esc(NB.mapLabel) + '</a>';
     if (NB.portalUrl) {

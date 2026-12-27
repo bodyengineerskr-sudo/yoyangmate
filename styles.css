@@ -561,3 +561,35 @@ section[id] { scroll-margin-top: 124px; }
   .nearby-row .btn { width: 100%; }
   .nearby-actions .btn { flex: 1 1 calc(50% - 6px); }
 }
+
+/* ==========================================================================
+   v1.3.1 UI 대비 · 다크모드 폴리시
+   · 전화(tel:) 버튼: 흰 글씨 + 흰 인라인 SVG 아이콘(어두운 📞 컬러 이모지 제거)
+   · <select>: min-height 44px · padding 10px 36px 10px 12px · line-height 1.4 · font-size 16px (iOS 자동 확대 방지)
+   ========================================================================== */
+.nearby-tel, .help-tel { color: #ffffff; }
+.tel-ico { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; flex: 0 0 auto; line-height: 1; }
+.tel-ico svg { width: 15px; height: 15px; display: block; fill: currentColor; }
+:root[data-theme="dark"] .nearby-tel,
+:root[data-theme="dark"] .help-tel { color: var(--brand-ink); }
+
+select, select.input {
+  min-height: 44px;
+  padding: 10px 36px 10px 12px;
+  line-height: 1.4;
+  font-size: 16px;
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: var(--surface);
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  text-overflow: ellipsis;
+}
+
+/* 입력창 placeholder — 다크모드에서도 var(--muted)로 4.5:1 이상 */
+.input::placeholder, input.input::placeholder, textarea.input::placeholder { color: var(--muted); opacity: 1; }
