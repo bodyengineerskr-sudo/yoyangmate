@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 배포 시 사이트 주소로 바꿔 주세요 (README 「배포 전 치환」 참고)
+Sitemap: https://bodyengineerskr-sudo.github.io/yoyangmate/sitemap.xml

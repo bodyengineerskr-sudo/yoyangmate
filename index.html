@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>요양메이트 — 노인장기요양 본인부담금 10초 계산 | 2026·2027 수가 비교</title>
+<meta name="description" content="요양메이트 — 2026년 국민건강보험공단 고시와 2027년 보건복지부 확정 수가를 비교해 장기요양등급별 재가급여 월 한도액, 요양원 1일 급여비용, 본인부담금(재가 15%·감경 9%·6%, 시설 20%·12%·8%)과 복지용구 연 160만 원 한도를 10초에 계산하는 무료 공공 정보 안내 웹앱. 요양병원 입원 알선·본인부담금 할인·페이백 없음.">
+<meta name="keywords" content="장기요양 본인부담금 계산기, 2027 장기요양 수가, 재가급여 월 한도액, 노인요양시설 비용, 복지용구 160만원 한도, 인지지원등급, 방문요양 수가, 주야간보호 수가">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f766e">
+<script>try{if(localStorage.getItem('cm_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+<!-- 배포 전 canonical·og:url·sitemap·robots 의 https://bodyengineerskr-sudo.github.io/yoyangmate/ 를 실제 주소로 치환하세요 (README 참고) -->
+<link rel="canonical" href="https://bodyengineerskr-sudo.github.io/yoyangmate/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="요양메이트">
+<meta property="og:title" content="요양메이트 — 노인장기요양 본인부담금 10초 계산 (2026·2027 수가 비교)">
+<meta property="og:description" content="2026년 고시와 2027년 확정 수가를 나란히 비교해 재가급여·요양원·단기보호·복지용구 본인부담을 미리 계산하는 무료 공공 정보 안내. 요양병원 입원 알선·본인부담금 할인·페이백 없음.">
+<meta property="og:url" content="https://bodyengineerskr-sudo.github.io/yoyangmate/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="요양메이트 — 노인장기요양 본인부담금 10초 계산">
+<meta name="twitter:description" content="2026·2027 장기요양 수가 비교, 재가·요양원·복지용구 본인부담 계산, 비급여 체크리스트.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "요양메이트 — 노인장기요양 본인부담금 계산기",
+      "alternateName": "요양메이트",
+      "url": "https://bodyengineerskr-sudo.github.io/yoyangmate/",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "description": "2026년 국민건강보험공단 고시와 2027년 보건복지부 확정 수가를 기준으로 재가급여 월 한도액, 노인요양시설·공동생활가정·단기보호 1일 급여비용, 본인부담금과 복지용구 연 160만 원 한도를 계산하는 무료 공공 정보 안내 웹앱. 요양병원 환자 소개·알선과 법정 본인부담금 할인·면제·페이백을 제공하지 않는다.",
+      "featureList": [
+        "10초 무료 진단 — 월 본인부담금 계산기 (2026·2027 토글, 등급·본인부담 유형·서비스 유형·세부 선택)",
+        "재가급여 vs 요양원(시설급여) 비용 구조 비교표와 비급여 체크리스트",
+        "복지용구 연 160만 원 한도 — 인정 유효기간 기준 잔여일·잔여한도 계산기",
+        "정상가·등록 장기요양기관·복지용구 사업소 정액 입점 안내",
+        "법령 근거·출처·개인정보처리방침·불법 본인부담금 할인·리베이트 신고 안내"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2027년 장기요양 수가는 얼마나 오르나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 재가급여 월 한도액(복지용구 제외)은 1등급 2,891,400원, 2등급 2,682,300원, 3등급 1,586,300원, 4등급 1,462,000원, 5등급 1,254,900원, 인지지원등급 700,200원으로 확정되었습니다(보건복지부 2026.10.30. 보도자료 붙임2). 노인요양시설 1일 급여비용은 1등급 96,380원, 2등급 89,410원, 3~5등급 84,440원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "요양원과 요양병원은 어떻게 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "요양원(노인요양시설)은 노인장기요양보험의 시설급여를 제공하는 장기요양기관으로 장기요양등급이 필요하고 급여 본인부담률은 20%(감경 12%·8%, 의료급여 수급자 면제)입니다. 요양병원은 의료법상 의료기관으로 건강보험이 적용되며 입원 진료가 중심입니다. 요양메이트는 요양병원 환자 소개·입원 알선을 전면 제외합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "본인부담금을 할인하거나 페이백해 주겠다는 곳이 있는데 믿어도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "노인장기요양보험법 제35조 제5항·제6항에 따라 장기요양기관이 영리를 목적으로 법정 본인부담금을 면제·감경하거나 금전·물품 등 이익을 제공·약속하며 수급자를 소개·알선·유인하는 행위는 금지되어 있으며, 위반 시 지정취소·업무정지와 형사처벌(2년 이하 징역 또는 2천만 원 이하 벌금) 대상입니다. 국민건강보험공단(1577-1000) 또는 관할 지자체에 신고하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<div class="top-notice" role="note">
+  <a class="wrap" href="#calc"><span class="bolt" aria-hidden="true">🍂</span>2027년 장기요양 수가 확정 반영 · <b>2026 ↔ 2027</b> 비교 · 공단 고시 기준 무료 안내</a>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="요양메이트 홈">
+      <img class="brand-logo" src="assets/favicon.svg" alt="" width="36" height="36">
+      <span class="brand-text">
+        <span class="brand-name">요양메이트</span>
+        <span class="brand-en">YoyangMate</span>
+      </span>
+    </a>
+    <div class="header-tools">
+      <p class="asof" id="asof-pill">2026-12-27 기준</p>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="다크모드로 전환" aria-pressed="false" title="다크모드로 전환">🌙</button>
+    </div>
+  </div>
+  <nav class="site-nav" aria-label="주요 메뉴">
+    <div class="wrap">
+      <a class="nav-link is-current" href="index.html">본인부담 계산</a>
+      <a class="nav-link" href="facility-vs-home.html">재가 vs 요양원</a>
+      <a class="nav-link" href="welfare-equipment.html">복지용구 160만</a>
+      <a class="nav-link" href="facility-vs-home.html#rates">2026·2027 수가표</a>
+      <a class="nav-link" href="partners.html">정액 입점</a>
+      <a class="nav-link" href="legal.html">법적 고지</a>
+    </div>
+  </nav>
+</header>
+
+<section class="cm-hero" aria-labelledby="hero-title">
+  <div class="wrap cm-hero-inner">
+    <div class="cm-hero-copy">
+      <p class="cm-hero-kicker">공공 고시 기준 정보 안내 · 요양병원 알선·본인부담금 할인 없음</p>
+      <h1 class="cm-hero-title" id="hero-title">우리 부모님 장기요양 비용,<br><span class="gold">10초면 확인!</span></h1>
+      <p class="cm-hero-sub">2026년 국민건강보험공단 고시와 2027년 보건복지부 확정 수가를 나란히 비교하고, 재가·요양원·단기보호·복지용구 본인부담을 미리 계산해 보세요.</p>
+      <div class="cm-hero-cta">
+        <a class="cta cta-white" href="#calc">10초 무료 진단 <span aria-hidden="true">→</span></a>
+        <a class="cta cta-ghost" href="facility-vs-home.html">재가 vs 요양원 비교</a>
+      </div>
+    </div>
+    <div class="cm-hero-art" aria-hidden="true">
+      <svg viewBox="0 0 360 280" role="img" aria-label="월 예상 본인부담을 미리 확인하는 화면">
+        <defs>
+          <linearGradient id="cm-card" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6f7f5"/>
+          </linearGradient>
+          <linearGradient id="cm-bar" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#0f766e"/>
+          </linearGradient>
+        </defs>
+        <rect x="22" y="30" width="304" height="228" rx="28" fill="rgba(0,0,0,0.20)"/>
+        <rect x="14" y="20" width="304" height="228" rx="28" fill="url(#cm-card)"/>
+        <rect x="36" y="42" width="118" height="22" rx="11" fill="#d2f0ec"/>
+        <text x="95" y="57" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">2027 확정 수가 반영</text>
+        <text x="36" y="92" font-size="12" font-weight="700" fill="#586b68">월 예상 본인부담(급여)</text>
+        <text x="36" y="128" font-size="32" font-weight="800" letter-spacing="-1" fill="#115e59">578,280원</text>
+        <text x="36" y="150" font-size="11.5" fill="#586b68">1등급 · 일반(20%) · 요양원 30일 기준</text>
+        <rect x="36" y="168" width="258" height="12" rx="6" fill="#e2ecea"/>
+        <rect x="36" y="168" width="74" height="12" rx="6" fill="url(#cm-bar)"/>
+        <text x="36" y="200" font-size="11.5" fill="#586b68">급여 본인부담</text>
+        <text x="294" y="200" text-anchor="end" font-size="12" font-weight="800" fill="#0f1c1a">578,280원</text>
+        <rect x="36" y="210" width="258" height="1" fill="#d9e5e3"/>
+        <text x="36" y="230" font-size="11.5" fill="#586b68">비급여(식대·간식)</text>
+        <text x="294" y="230" text-anchor="end" font-size="12" font-weight="800" fill="#b45309">27만~36만 원</text>
+        <circle cx="302" cy="38" r="25" fill="#fbbf24"/>
+        <path d="M302 50 C293 43.6 287.5 38.6 287.5 32.6 C287.5 28 291 24.6 295.2 24.6 C297.9 24.6 300.5 26 302 28.3 C303.5 26 306.1 24.6 308.8 24.6 C313 24.6 316.5 28 316.5 32.6 C316.5 38.6 311 43.6 302 50 Z" fill="#ffffff"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<main id="main" class="wrap">
+
+  <!-- ===================== 3×3 메뉴 타일 ===================== -->
+  <section class="cm-menu" id="cm-menu" aria-labelledby="cm-menu-title">
+    <div class="cm-menu-head">
+      <h2 class="cm-menu-title" id="cm-menu-title">장기요양 비용, <em>이 9가지</em>면 정리됩니다</h2>
+    </div>
+    <nav class="cm-tiles" aria-label="주요 메뉴 9개">
+      <a class="cm-tile" href="#calc">
+        <span class="cm-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><rect x="7.5" y="6.5" width="9" height="4" rx="1"/><path d="M8 14h1.5M11.5 14H13M15.5 14H16M8 17.5h1.5M11.5 17.5H13M15.5 17.5H16"/></svg></span>
+        <span class="cm-tile-txt"><span class="cm-tile-name">월 본인부담금 10초 계산</span><span class="cm-tile-desc">2026↔2027 토글 · 4클릭 진단</span></span>
+      </a>
+      <a class="cm-tile" href="facility-vs-home.html#compare">
+        <span class="cm-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l4-4 4 4"/><path d="M4.5 10v9.5h5V10"/><path d="M13 20V8h3V5h4v15"/><path d="M14.5 11.5h2M14.5 14.5h2M14.5 17.5h2"/></svg></span>
+        <span class="cm-tile-txt"><span class="cm-tile-name">재가 vs 요양원 비교</span><span class="cm-tile-desc">비용 구조·비급여 한눈에</span></span>
+      </a>
+      <a class="cm-tile amber" href="welfare-equipment.html">
+        <span class="cm-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="15" r="5"/><path d="M10.5 15l3-6"/><circle cx="16" cy="6" r="1.6"/><path d="M13.5 20l2 2h4"/></svg></span>
+        <span class="cm-tile-txt"><span class="cm-tile-name">복지용구 160만 한도</span><span class="cm-tile-desc">인정 유효기간 기준 잔여한도</span></span>
+      </a>
+      <a class="cm-tile" href="facility-vs-home.html#home-care">
+        <span class="cm-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6 8 6"/><path d="M6 10v9.5h12V10"/><circle cx="12" cy="13.8" r="3"/><path d="M12 12.3v1.6l1.2 1"/></svg></span>
+        <span class="cm-tile-txt"><span class="cm-tile-name">방문요양·주야간 안내</span><span class="cm-tile-desc">2026 수가·이용 기준</span></span>
+      </a>
+      <a class="cm-tile" href="facility-vs-home.html#admission">
+        <span class="cm-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1"/><path d="M8.5 12l2.3 2.3 4.7-4.8"/></svg></span>
+        <span class="cm-tile-txt"><span class="cm-tile-name">요양원 입소 체크</span><span class="cm-tile-desc">계약 전 9가지 확인</span></span>
+      </a>
+      <a class="cm-tile amber" href="facility-vs-home.html#private-care">
+        <span class="cm-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="8" r="3"/><path d="M4.5 20c0-3.2 2.7-5.5 6-5.5 1.3 0 2.5.4 3.5 1"/><circle cx="18" cy="17" r="3.5"/><path d="M18 15.4v2M18 18.8v.2"/></svg></span>
+        <span class="cm-tile-txt"><span class="cm-tile-name">사적 간병 주의</span><span class="cm-tile-desc">급여 아님 · 전액 본인부담</span></span>
+      </a>
+      <a class="cm-tile" href="facility-vs-home.html#rates">
+        <span class="cm-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 16.5v-3.5M12 16.5V8.5M16 16.5v-5.5"/></svg></span>
+        <span class="cm-tile-txt"><span class="cm-tile-name">2026·2027 수가표</span><span class="cm-tile-desc">한도액·1일 수가 전체</span></span>
+      </a>
+      <a class="cm-tile" href="facility-vs-home.html#copay">
+        <span class="cm-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 15.5l7-7"/><circle cx="9.2" cy="9.2" r="1.1"/><circle cx="14.8" cy="14.8" r="1.1"/></svg></span>
+        <span class="cm-tile-txt"><span class="cm-tile-name">감경·면제 체크</span><span class="cm-tile-desc">15%·20% → 9%·12% → 6%·8%</span></span>
+      </a>
+      <a class="cm-tile amber" href="legal.html#report">
+        <span class="cm-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4l3 .5V9.5L4 10z"/><path d="M7 9.5l9-3v11l-9-3"/><path d="M18 9a4 4 0 0 1 0 6"/><path d="M5 14.5L6 19h2.5l-.8-4"/></svg></span>
+        <span class="cm-tile-txt"><span class="cm-tile-name">불법 할인·리베이트 신고</span><span class="cm-tile-desc">공단 1577-1000 · 지자체</span></span>
+      </a>
+    </nav>
+  </section>
+
+  <div class="notice notice-info" role="note">
+    <strong>공공 고시 기준 비교 · 요양병원(의료기관) 입원 알선 없음 · 본인부담금 할인·페이백 없음</strong>
+  </div>
+
+  <!-- ===================== 10초 무료 진단 계산기 ===================== -->
+  <section class="panel" id="calc" aria-labelledby="calc-title">
+    <div class="section-head">
+      <span class="kicker">10초 무료 진단</span>
+      <h2 id="calc-title">월 본인부담금 10초 계산기</h2>
+      <p class="lede"><strong>등급 · 본인부담 유형 · 서비스 유형 · 세부 선택</strong> 4번만 누르면 급여 본인부담과 비급여 포함 체감 총액 범위를 바로 계산합니다. 상단에서 <strong>2026년 ↔ 2027년</strong> 확정 수가를 전환해 볼 수 있어요.</p>
+    </div>
+
+    <div id="calc-app">
+      <div class="calc-yearbar">
+        <div class="seg" id="calc-year-seg" role="group" aria-label="기준 연도 선택">
+          <button type="button" data-year-btn="2026" class="is-active" aria-pressed="true">2026년 고시</button>
+          <button type="button" data-year-btn="2027" aria-pressed="false">2027년 확정</button>
+        </div>
+        <span class="year-badge" id="calc-year-badge">2026년 국민건강보험공단 고시 기준</span>
+      </div>
+
+      <div class="calc-layout">
+        <div class="calc-controls" id="calc-controls" aria-live="off"></div>
+        <div class="calc-result" id="calc-result" aria-live="polite"></div>
+      </div>
+
+      <p class="calc-legal-note" id="calc-legal-copy"><strong>요양메이트는 노인장기요양보험 관련 공공 정보 안내 및 장기요양기관·복지용구 사업소의 정보 비교를 돕는 플랫폼입니다. 의료기관(요양병원) 환자 소개·알선이나 법정 본인부담금의 할인·면제·페이백을 일절 제공·중개하지 않습니다. 계산 결과는 국민건강보험공단 2026년 고시(및 2027년 보건복지부 확정 발표) 기준 추정치이며, 실제 청구 금액은 이용 시간·수가·비급여 항목에 따라 달라집니다. 최종 자격과 비용은 국민건강보험공단(1577-1000) 및 해당 기관에서 직접 확인하십시오.</strong></p>
+    </div>
+  </section>
+
+  <!-- ===================== 3문항 비교 요청 폼 ===================== -->
+  <section class="panel" id="request" aria-labelledby="request-title">
+    <div class="section-head">
+      <span class="kicker">3문항 비교 요청</span>
+      <h2 id="request-title">원하는 조건으로 비교 요청 남기기</h2>
+      <p class="lede">지금 계산한 조건과 함께 <strong>거주 지역 · 희망 시기 · 연락처 방식</strong> 3가지만 남겨 주세요. 현재 MVP 단계에서는 <strong>내 브라우저에만 저장</strong>되며 외부로 전송되지 않습니다. 복붙 요약으로 상담 때 바로 보여 줄 수 있어요.</p>
+    </div>
+
+    <form id="lead-form" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="lead-region">1. 거주 지역</label>
+          <input class="input" id="lead-region" name="region" type="text" maxlength="40" placeholder="예: 경기 고양시" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="lead-when">2. 희망 시기</label>
+          <select class="input" id="lead-when" name="when">
+            <option value="">선택하세요</option>
+            <option value="1개월 이내">1개월 이내</option>
+            <option value="1~3개월">1~3개월</option>
+            <option value="3~6개월">3~6개월</option>
+            <option value="6개월 이상">6개월 이상</option>
+            <option value="상담만 원해요">상담만 원해요</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="lead-contact-value">3. 연락처 방식 + 값</label>
+          <div class="row" style="flex-wrap:nowrap">
+            <select class="input" id="lead-contact-type" name="contactType" aria-label="연락처 방식" style="max-width:112px">
+              <option value="전화">전화</option>
+              <option value="문자">문자</option>
+              <option value="이메일">이메일</option>
+            </select>
+            <input class="input" id="lead-contact-value" name="contactValue" type="text" maxlength="60" placeholder="번호 또는 이메일" autocomplete="off">
+          </div>
+        </div>
+      </div>
+
+      <label class="check-row" style="margin-top:12px">
+        <input type="checkbox" id="lead-consent">
+        <span>개인정보 최소 수집 동의 — 위 3문항은 비교 요청 정리에만 사용하며, 현재는 <b>내 브라우저(localStorage)에만 저장</b>되고 외부로 전송되지 않습니다. 주민등록번호·건강정보 등 민감정보는 받지 않습니다. <a href="legal.html#privacy">개인정보처리방침</a></span>
+      </label>
+
+      <div class="row" style="margin-top:12px">
+        <button class="btn btn-primary" type="submit" id="lead-submit">비교 요청 저장 (로컬)</button>
+        <button class="btn btn-ghost" type="button" id="lead-json">JSON 내려받기</button>
+        <button class="btn btn-ghost" type="button" id="lead-clear">저장된 요청 삭제</button>
+      </div>
+
+      <div id="lead-msg" class="form-msg" role="status" hidden style="margin-top:10px"></div>
+
+      <div id="lead-output" hidden style="margin-top:12px">
+        <label class="field-label" for="lead-summary">복붙 요약 (상담 때 보여 주세요)</label>
+        <textarea class="input" id="lead-summary" readonly rows="7" style="margin-top:5px"></textarea>
+        <div class="row" style="margin-top:8px">
+          <button class="btn btn-ghost btn-sm" type="button" id="lead-copy">요약 복사</button>
+        </div>
+      </div>
+    </form>
+    <p class="hint" style="margin-top:10px">※ 요양메이트는 요양병원 입원 소개·알선이나 본인부담금 할인·페이백을 제공하지 않습니다. 저장된 요청은 브라우저 설정에서 언제든 삭제할 수 있습니다.</p>
+  </section>
+
+  <!-- ===================== 요양원 vs 요양병원 구분 배너 ===================== -->
+  <section class="vs-banner" aria-labelledby="vs-title">
+    <h2 class="vs-banner-head" id="vs-title">⚠️ 요양원과 요양병원은 완전히 다릅니다</h2>
+    <div class="vs-cols">
+      <div class="vs-col ok">
+        <span class="vs-tag">정보 비교 대상</span>
+        <h3>요양원 (노인요양시설)</h3>
+        <ul>
+          <li>노인장기요양보험 <strong>시설급여</strong> 장기요양기관</li>
+          <li>장기요양등급 필요 (1·2등급 원칙, 3~5등급은 등급판정위원회 인정 시)</li>
+          <li>급여 본인부담 <strong>20%</strong> (감경 12%·8%, 의료급여 수급자 면제)</li>
+          <li>식대·상급침실 등 비급여는 전액 본인부담</li>
+        </ul>
+      </div>
+      <div class="vs-col no">
+        <span class="vs-tag">소개·알선 전면 제외</span>
+        <h3>요양병원 (의료기관)</h3>
+        <ul>
+          <li>의료법상 <strong>의료기관</strong> · 건강보험 적용</li>
+          <li>의사 입원 처방·진료가 중심, 장기요양 시설급여와 다른 제도</li>
+          <li>요양메이트는 <strong>환자 소개·입원 알선·상담 연결을 하지 않습니다</strong></li>
+          <li>의료법 제27조 제3항 위반 시 형사처벌 대상</li>
+        </ul>
+      </div>
+    </div>
+    <p class="hint" style="margin-top:10px"><a href="legal.html#hospital">요양원 vs 요양병원 구분 자세히 보기 →</a></p>
+  </section>
+
+  <div class="notice notice-sm">
+    <strong>출처·기준일</strong> — 2026년: 국민건강보험공단 2026년 장기요양급여비용 고시(2026.1.1. 기준) · 2027년: 보건복지부 2026.10.30. 보도자료 붙임2(2027년 수가 확정). 본인부담률: 노인장기요양보험법 제40조·시행령 제15조의8. 비급여 참고 범위는 공단 공개 비급여 등록값 민간 집계(2026년 11월) 기준이며 기관별로 다릅니다. <a href="legal.html#sources">출처 전체 보기 →</a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/favicon.svg" alt="" width="30" height="30">
+        <span>요양메이트 <small>YoyangMate · 노인장기요양 공공 정보 안내</small></span>
+      </div>
+      <nav class="footer-links" aria-label="푸터 메뉴">
+        <a href="index.html">본인부담 계산</a>
+        <a href="facility-vs-home.html">재가 vs 요양원</a>
+        <a href="welfare-equipment.html">복지용구 160만</a>
+        <a href="partners.html">정액 입점</a>
+        <a href="legal.html">법적 고지</a>
+        <a href="legal.html#privacy">개인정보처리방침</a>
+        <a href="legal.html#report">불법 할인·리베이트 신고</a>
+      </nav>
+    </div>
+    <p class="footer-defensive" data-defensive-copy>요양메이트는 노인장기요양보험 관련 공공 정보 안내 및 장기요양기관·복지용구 사업소의 정보 비교를 돕는 플랫폼입니다. 의료기관(요양병원) 환자 소개·알선이나 법정 본인부담금의 할인·면제·페이백을 일절 제공·중개하지 않습니다. 계산 결과는 국민건강보험공단 2026년 고시(및 2027년 보건복지부 확정 발표) 기준 추정치이며, 실제 청구 금액은 이용 시간·수가·비급여 항목에 따라 달라집니다. 최종 자격과 비용은 국민건강보험공단(1577-1000) 및 해당 기관에서 직접 확인하십시오.</p>
+    <p class="footer-legal">© 2026 요양메이트 (YoyangMate). 본 사이트는 공공 정보 안내 목적의 무료 서비스이며 의료·법률 자문이 아닙니다. · 문의·신고: 국민건강보험공단 1577-1000 · 관할 지자체 · 보건복지상담센터 129</p>
+  </div>
+</footer>
+
+<script src="data/config.js"></script>
+<script src="data/ltc_rates_2026_2027.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

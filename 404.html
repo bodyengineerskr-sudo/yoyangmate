@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>찾으시는 페이지가 없어요 (404) — 요양메이트</title>
+<meta name="description" content="찾으시는 페이지가 없어요. 요양메이트 홈에서 장기요양 본인부담금 계산, 재가 vs 요양원 비교, 복지용구 160만 원 한도 계산으로 바로 이동하세요.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f766e">
+<script>try{if(localStorage.getItem('cm_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f2f7f6; --card: #ffffff; --ink: #0f1c1a; --muted: #586b68;
+    --brand: #0f766e; --brand-2: #115e59; --brand-soft: #e6f7f5;
+    --accent: #d97706; --accent-soft: #fff4e0; --line: #d9e5e3;
+    --shadow: 0 2px 4px rgba(15, 23, 42, .04), 0 22px 50px rgba(15, 70, 64, .12);
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0b1413; --card: #101b1a; --ink: #e6f1ef; --muted: #9ab2ae;
+    --brand: #5fd3c4; --brand-2: #8ee6da; --brand-soft: #12302c;
+    --accent: #f5b65c; --accent-soft: #2c2111; --line: #223836;
+    --shadow: 0 2px 4px rgba(0,0,0,.3), 0 22px 50px rgba(0,0,0,.45);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+    background:
+      radial-gradient(800px 460px at 10% -10%, rgba(15, 118, 110, .16), transparent 62%),
+      radial-gradient(640px 400px at 100% 108%, rgba(251, 191, 36, .16), transparent 58%),
+      var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+    line-height: 1.6; word-break: keep-all; overflow-wrap: break-word;
+  }
+  a { color: inherit; }
+  .nf-wrap { width: min(860px, 100% - 28px); margin-inline: auto; }
+  .nf-header { padding: 18px 0 4px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .nf-brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
+  .nf-brand img { width: 34px; height: 34px; border-radius: 10px; display: block; }
+  .nf-brand small { font-size: 11.5px; color: var(--brand); font-weight: 700; }
+  .nf-theme {
+    width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink); font-size: 16px; cursor: pointer; line-height: 1;
+  }
+  .nf-theme:hover { border-color: var(--brand); background: var(--brand-soft); }
+  main { flex: 1; padding: 26px 0 40px; }
+  .nf-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 24px;
+    box-shadow: var(--shadow); padding: clamp(22px, 5vw, 44px); text-align: center;
+  }
+  .nf-code { display: inline-block; font-size: 13px; font-weight: 800; color: var(--brand-2); background: var(--brand-soft); border-radius: 999px; padding: 5px 12px; margin-bottom: 12px; }
+  h1 { font-size: clamp(24px, 5vw, 36px); letter-spacing: -0.03em; margin: 0 0 10px; line-height: 1.25; }
+  h1 span { color: var(--brand); }
+  p { margin: 0 auto; color: var(--muted); font-size: 14.5px; max-width: 560px; }
+  .nf-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 22px; text-align: left; }
+  .nf-link {
+    display: flex; flex-direction: column; gap: 2px; text-decoration: none;
+    border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--bg);
+    min-width: 0;
+  }
+  .nf-link:hover { border-color: var(--brand); background: var(--brand-soft); }
+  .nf-link b { font-size: 14px; }
+  .nf-link small { font-size: 12px; color: var(--muted); }
+  .nf-home {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    margin-top: 20px; padding: 11px 20px; border-radius: 12px;
+    background: var(--brand); color: #ffffff; font-weight: 800; text-decoration: none; font-size: 14.5px;
+  }
+  :root[data-theme="dark"] .nf-home { color: #06201d; }
+  .nf-foot { margin-top: 14px; font-size: 11.5px; color: var(--muted); text-align: center; line-height: 1.65; }
+  @media (max-width: 560px) { .nf-links { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="nf-wrap">
+  <header class="nf-header">
+    <a class="nf-brand" href="index.html" aria-label="요양메이트 홈">
+      <img src="assets/favicon.svg" alt="" width="34" height="34">
+      <span>요양메이트 <small>YoyangMate</small></span>
+    </a>
+    <button type="button" class="nf-theme" id="nf-theme" aria-label="다크모드로 전환" aria-pressed="false">🌙</button>
+  </header>
+
+  <main>
+    <div class="nf-card">
+      <span class="nf-code">404 · 페이지를 찾을 수 없어요</span>
+      <h1>길을 잃으셨네요.<br><span>여기서 다시 찾아가세요.</span></h1>
+      <p>주소가 바뀌었거나 페이지가 아직 준비되지 않았어요. 아래 메뉴에서 원하시는 정보로 바로 이동할 수 있습니다.</p>
+
+      <nav class="nf-links" aria-label="주요 페이지 바로가기">
+        <a class="nf-link" href="index.html"><b>본인부담금 10초 계산</b><small>2026·2027 수가 토글 · 4클릭 진단</small></a>
+        <a class="nf-link" href="facility-vs-home.html"><b>재가 vs 요양원 비교</b><small>비용 구조 비교표 · 비급여 체크리스트</small></a>
+        <a class="nf-link" href="welfare-equipment.html"><b>복지용구 160만 한도</b><small>인정 유효기간 기준 잔여일·잔여한도</small></a>
+        <a class="nf-link" href="legal.html"><b>법적 고지 · 신고 안내</b><small>법령 근거 · 출처 · 불법 할인 신고</small></a>
+      </nav>
+
+      <a class="nf-home" href="index.html">요양메이트 홈으로 가기 →</a>
+    </div>
+    <p class="nf-foot">요양메이트는 노인장기요양보험 관련 공공 정보 안내 및 정상가 기준 정보 비교 플랫폼입니다.<br>의료기관(요양병원) 환자 소개·알선이나 법정 본인부담금의 할인·면제·페이백을 제공·중개하지 않습니다.</p>
+  </main>
+</div>
+<script>
+(function () {
+  try {
+    var b = document.getElementById('nf-theme');
+    if (!b) return;
+    function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+    function paint() {
+      b.textContent = isDark() ? '☀️' : '🌙';
+      b.setAttribute('aria-pressed', isDark() ? 'true' : 'false');
+    }
+    b.addEventListener('click', function () {
+      if (isDark()) { document.documentElement.removeAttribute('data-theme'); try { localStorage.setItem('cm_theme', 'light'); } catch (e) {} }
+      else { document.documentElement.setAttribute('data-theme', 'dark'); try { localStorage.setItem('cm_theme', 'dark'); } catch (e) {} }
+      paint();
+    });
+    paint();
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
