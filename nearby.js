@@ -1,5 +1,7 @@
 /*!
- * nearby.js — v1.3 "📍 내 주변 가장 가까운 3곳 찾기"
+ * nearby.js — v1.4 "📍 내 주변 가장 가까운 3곳 찾기"
+ * · v1.4: 전국 30,594곳 중 14,032곳(45.9%)에 지자체 공공데이터 전화번호(KOGL-1/제한없음, KOGL-4 제외) 탑재
+ *   → phone 보유 카드는 고대비 '전화 걸기'(tel:) SVG 버튼 + '전화 있는 곳만' 필터 칩(기본 전체) 제공
  * · 전국 공공데이터 정적 JSON(data/geo/)을 시·도 샤드 단위로만 불러옵니다(유료 지도 API 없이 브라우저 내부 계산).
  * · 위치 좌표(GPS)는 이 브라우저 안에서 Haversine 직선거리 계산에만 쓰이며 서버로 전송·저장하지 않습니다.
  * · 결과는 거리순 Top 3(+ '3곳 더 보기' 1회)만 표시합니다.
@@ -149,11 +151,12 @@
   }
 
   function noteFor(r) {
+    if (phoneOk(r)) return '';
     return '전화번호는 공식 검색·네이버지도에서 확인';
   }
 
   function phoneOk(r) {
-    return false;
+    return !!(r.phone && /\d/.test(String(r.phone)));
   }
 
   function haystack(r) {

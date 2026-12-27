@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://bodyengineerskr-sudo.github.io/yoyangmate/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="styles.css?v=20261228v131">
+<link rel="stylesheet" href="styles.css?v=20261228v14">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="요양메이트">
@@ -244,7 +244,7 @@
     <div class="section-head">
       <span class="kicker">내 주변 3곳 · 공공데이터</span>
       <h2 id="nearby-title">📍 내 주변 가장 가까운 3곳 찾기</h2>
-      <p class="lede">전국 장기요양기관 <strong>30,594곳</strong>(2026-06-10 기준) 중 <strong>내 위치나 고른 지역에서 가장 가까운 3곳</strong>만 보여 드립니다. 업체 전체 목록은 나열하지 않아요.</p>
+      <p class="lede">전국 장기요양기관 <strong>30,594곳</strong>(2026-06-10 기준) 중 <strong>내 위치나 고른 지역에서 가장 가까운 3곳</strong>만 보여 드립니다. 이 중 <strong>14,032곳(45.9%)</strong>은 지자체 공공데이터 전화번호를 함께 제공해 카드에서 바로 전화를 걸 수 있어요. 업체 전체 목록은 나열하지 않아요.</p>
     </div>
 
     <div class="nearby-search">
@@ -265,8 +265,11 @@
         </div>
       </div>
 
-      <div class="nearby-chips" id="nearby-chips" role="group" aria-label="기관 유형 필터">
-        <button type="button" class="nearby-chip is-active" data-type="all" aria-pressed="true">전체</button>
+      <div class="nearby-chips" id="nearby-chips" role="group" aria-label="전화번호·기관 유형 필터">
+        <button type="button" class="nearby-chip is-active" data-opt="all" aria-pressed="true">전체</button>
+        <button type="button" class="nearby-chip" data-opt="only" aria-pressed="false">전화 있는 곳만</button>
+        <span class="nearby-chip-sep" aria-hidden="true"></span>
+        <button type="button" class="nearby-chip is-active" data-type="all" aria-pressed="true">유형 전체</button>
         <button type="button" class="nearby-chip" data-type="요양시설" aria-pressed="false">요양시설</button>
         <button type="button" class="nearby-chip" data-type="방문요양" aria-pressed="false">방문요양</button>
         <button type="button" class="nearby-chip" data-type="주야간보호" aria-pressed="false">주야간보호</button>
@@ -274,7 +277,8 @@
         <button type="button" class="nearby-chip" data-type="치매전담" aria-pressed="false">치매전담</button>
       </div>
 
-      <p class="hint nearby-meta">출처: 국민건강보험공단 장기요양기관 시설별 현황(2026-06-10) · 치매관련급여 제공 기관(2025-08-07) · <strong>전화번호는 공식 검색·네이버지도에서 확인</strong>(원본 전국 파일에 전화번호 없음) · '약 N km · 행정구역 중심 기준'은 행정구역 중심 근사 좌표입니다.</p>
+      <p class="hint nearby-meta">출처: 국민건강보험공단 장기요양기관 시설별 현황(2026-06-10) · 치매관련급여 제공 기관(2025-08-07) · <strong>전국 30,594곳 중 전화번호 보유 14,032곳(45.9%) · 지자체 공공데이터 취합(변동 가능, KOGL-4 제외)</strong> · 미보유 기관은 '전화번호는 공식 검색·네이버지도에서 확인' 안내 · '약 N km · 행정구역 중심 기준'은 행정구역 중심 근사 좌표입니다.</p>
+      <p class="hint nearby-meta">전화번호 보유율은 시·도별 편차가 있습니다(강원 81.0% · 서울 17.1% · 세종 0.0%). 전화 연결 전 기관 명칭·주소를 다시 확인하세요.</p>
     </div>
 
     <div class="nearby-result" id="nearby-result">
@@ -528,9 +532,9 @@
   </div>
 </footer>
 
-<script src="data/config.js?v=20261228v131"></script>
+<script src="data/config.js?v=20261228v14"></script>
 <script src="data/ltc_rates_2026_2027.js"></script>
-<script src="app.js?v=20261228v131"></script>
-<script src="nearby.js?v=20261228v131"></script>
+<script src="app.js?v=20261228v14"></script>
+<script src="nearby.js?v=20261228v14"></script>
 </body>
 </html>
