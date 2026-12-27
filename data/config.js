@@ -19,5 +19,10 @@ window.YOYANGMATE_CONFIG = {
 
   /* 수동 연결(컨시어지) 외부 연락처 슬롯 — 지금은 비워 둠(화면 미노출 · 추후 확장용) */
   CONCIERGE_CHANNEL_URL: "",
-  CONCIERGE_LABEL: ""
+  CONCIERGE_LABEL: "",
+
+  /* v1.3 내 주변 3곳 — 정식 입점 업체 슬롯(현재 빈 배열 · 화면에 안내 문구 미노출)
+     · 형식: [{ code: "기관코드", name: "기관명", match: "이름 포함 문자열" }] 중 하나로 매칭되면
+       카드 배지가 '정식 입점'으로 바뀌고 거리순보다 우선 정렬됩니다. */
+  PARTNERS_LOCAL: []
 };
