@@ -892,6 +892,60 @@
     }
   }
 
+  /* ---------------- v1.1 바로 해결: 통화 질문 복사·체크 ---------------- */
+  function initHelpCenter() {
+    var root = $('help');
+    if (!root) return;
+    var statusEl = $('help-copy-status');
+    var countEl = $('help-check-count');
+    var qEls = $$('.help-q', root);
+    function qText(q) {
+      var t = q.querySelector('.help-q-text');
+      return t ? t.textContent.replace(/\s+/g, ' ').trim() : '';
+    }
+    function allText() {
+      return qEls.map(function (q, i) { return (i + 1) + '. ' + qText(q); }).join('\n');
+    }
+    function setStatus(msg) { if (statusEl) statusEl.textContent = msg; }
+    function flash(btn, msg) {
+      setStatus(msg);
+      if (!btn) return;
+      if (!btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.textContent);
+      btn.textContent = '복사됨 ✓';
+      window.setTimeout(function () {
+        btn.textContent = btn.getAttribute('data-label');
+      }, 1500);
+    }
+    function onCopy(text, btn, okMsg) {
+      copyText(text, function (ok) {
+        if (ok) flash(btn, okMsg);
+        else setStatus('복사가 차단되었어요. 질문을 길게 눌러 직접 복사해 주세요.');
+      });
+    }
+    $$('.help-q-copy', root).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var q = btn.closest ? btn.closest('.help-q') : null;
+        onCopy(q ? qText(q) : '', btn, '질문 1개를 복사했습니다.');
+      });
+    });
+    var allBtn = $('help-copy-all');
+    if (allBtn) {
+      allBtn.addEventListener('click', function () { onCopy(allText(), allBtn, '3질문 전체를 복사했습니다.'); });
+    }
+    var checks = $$('.help-q-check', root);
+    function updateCount() {
+      var n = 0;
+      checks.forEach(function (c) {
+        if (c.checked) n += 1;
+        var li = c.closest ? c.closest('.help-q') : null;
+        if (li) li.classList.toggle('is-checked', !!c.checked);
+      });
+      if (countEl) countEl.textContent = n + ' / ' + checks.length;
+    }
+    checks.forEach(function (c) { c.addEventListener('change', updateCount); });
+    updateCount();
+  }
+
   /* ---------------- boot ---------------- */
   function boot() {
     initTheme();
@@ -901,6 +955,7 @@
     initChecklist();
     initWelfare();
     initPledge();
+    initHelpCenter();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

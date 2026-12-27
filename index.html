@@ -231,6 +231,134 @@
     </div>
   </section>
 
+  <!-- ===================== v1.1 바로 해결 — 공식 해결처 · 통화 질문 3 · FAQ 6 ===================== -->
+  <section class="panel help-panel" id="help" aria-labelledby="help-title">
+    <div class="section-head">
+      <span class="kicker">바로 해결 · 공식 창구</span>
+      <h2 id="help-title">계산 결과, 이제 공식 번호와 공식 포털로 바로 확인하세요</h2>
+      <p class="lede">더 검색하러 나가지 마세요. <strong>국민건강보험공단·보건복지상담센터 공식 번호</strong>와 <strong>장기요양기관 공식 찾기</strong>로 바로 이동하고, 전화 전에 <strong>이 3가지만</strong> 물어보면 됩니다. 자주 막히는 질문 6개는 아래 FAQ에서 바로 펼쳐 보세요.</p>
+    </div>
+
+    <div class="help-grid">
+      <!-- 공식 해결처 -->
+      <div class="help-card">
+        <h3 class="help-card-title"><span aria-hidden="true">☎</span> 공식 해결처 — 전화·공식 포털 한 번에</h3>
+        <p class="hint">공공기관이 직접 운영하는 안내 창구입니다. 요양메이트는 알선·할인·페이백을 하지 않으니 최종 확인은 아래 공식 창구에서 하세요.</p>
+        <ul class="help-contacts">
+          <li class="help-contact">
+            <div class="help-contact-body">
+              <strong class="help-contact-name">국민건강보험공단 고객센터</strong>
+              <span class="help-contact-desc">장기요양등급·본인부담금·기관 확인 · 평일 09:00~18:00 (유료)</span>
+            </div>
+            <div class="help-contact-actions">
+              <a class="btn btn-primary btn-sm help-tel" href="tel:15771000">📞 1577-1000</a>
+            </div>
+          </li>
+          <li class="help-contact">
+            <div class="help-contact-body">
+              <strong class="help-contact-name">보건복지상담센터</strong>
+              <span class="help-contact-desc">장기요양 이용·재가급여·시설 상담 (24시간)</span>
+            </div>
+            <div class="help-contact-actions">
+              <a class="btn btn-primary btn-sm help-tel" href="tel:129">📞 129</a>
+            </div>
+          </li>
+          <li class="help-contact">
+            <div class="help-contact-body">
+              <strong class="help-contact-name">장기요양기관 공식 찾기</strong>
+              <span class="help-contact-desc">요양원·방문요양·주야간보호·단기보호·복지용구 사업소 검색 (로그인 불필요)</span>
+            </div>
+            <div class="help-contact-actions">
+              <a class="btn btn-ghost btn-sm" href="https://www.longtermcare.or.kr/npbs/r/a/201/selectLtcoSrch.web?menuId=npe0000000650" target="_blank" rel="noopener noreferrer">공식 포털 열기 ↗</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 통화 질문 스크립트 -->
+      <div class="help-card help-script">
+        <h3 class="help-card-title">전화 걸기 전 이 3가지만 물어보세요</h3>
+        <p class="hint">항목을 체크하고 질문을 복사해 두면 통화할 때 빠지는 질문이 없어요.</p>
+        <ol class="help-questions">
+          <li class="help-q">
+            <label class="help-q-label">
+              <input type="checkbox" class="help-q-check">
+              <span class="help-q-num" aria-hidden="true">1</span>
+              <span class="help-q-text">현재 빈자리(입소 대기 기간)와 방문요양 가능 요일·시간대는 어떻게 되나요?</span>
+            </label>
+            <button type="button" class="btn btn-ghost btn-sm help-q-copy">복사</button>
+          </li>
+          <li class="help-q">
+            <label class="help-q-label">
+              <input type="checkbox" class="help-q-check">
+              <span class="help-q-num" aria-hidden="true">2</span>
+              <span class="help-q-text">급여 본인부담 외 비급여(식대·간식·상급침실·이·미용·기저귀 등) 항목과 월 실제 청구 예시를 알려 주세요. (공단 고시 외 임의 할인·면제 없음 확인)</span>
+            </label>
+            <button type="button" class="btn btn-ghost btn-sm help-q-copy">복사</button>
+          </li>
+          <li class="help-q">
+            <label class="help-q-label">
+              <input type="checkbox" class="help-q-check">
+              <span class="help-q-num" aria-hidden="true">3</span>
+              <span class="help-q-text">최근 국민건강보험공단 정기평가 등급과 계약 해지·환불(중도 퇴소) 조건은 서면으로 받을 수 있나요?</span>
+            </label>
+            <button type="button" class="btn btn-ghost btn-sm help-q-copy">복사</button>
+          </li>
+        </ol>
+        <div class="help-script-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="help-copy-all">3질문 전체 복사</button>
+          <span class="help-copy-status" id="help-copy-status" role="status" aria-live="polite"></span>
+        </div>
+        <p class="hint help-check-line">체크 <b id="help-check-count">0 / 3</b> · 체크 상태는 이 화면에서만 유지됩니다.</p>
+      </div>
+    </div>
+
+    <!-- 핵심 FAQ 6 -->
+    <div class="help-faq">
+      <h3 class="help-card-title" id="help-faq-title">막히는 것만 빠르게 — 핵심 FAQ 6</h3>
+      <div class="faq-list" aria-labelledby="help-faq-title">
+        <details class="faq-item">
+          <summary>Q. 장기요양등급 없이 요양원·방문요양을 이용할 수 있나요?</summary>
+          <div class="faq-body">
+            <p>아니요. 방문요양·주야간보호·단기보호(재가급여), 요양원·공동생활가정(시설급여), 복지용구는 모두 노인장기요양보험 급여라서 장기요양등급(1~5등급 또는 인지지원등급) 판정을 받아야 이용할 수 있습니다. 등급 신청은 국민건강보험공단(1577-1000) 또는 주민센터에 본인·가족이 하면 공단 인정조사와 등급판정위원회 심의를 거쳐 결정됩니다. 인지지원등급은 주야간보호 중심으로 일부 급여만 이용할 수 있고 요양원(시설급여) 대상은 아닙니다. 등급 없이 이용하는 사적 간병·민간 돌봄은 급여가 아닌 전액 본인부담이라 이 계산기 대상에 포함되지 않습니다.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Q. 요양원과 요양병원, 결정적 차이가 뭔가요?</summary>
+          <div class="faq-body">
+            <p>요양원(노인요양시설)은 노인장기요양보험의 시설급여를 제공하는 장기요양기관입니다. 장기요양등급이 있어야 하고 급여 본인부담률은 20%(감경 12%·8%, 의료급여 수급자 면제)이며 식대·상급침실 등 비급여는 전액 본인부담입니다. 반면 요양병원은 의료법상 의료기관으로 건강보험이 적용되고 의사 입원 처방·진료가 중심인 별개 제도입니다. 요양메이트는 요양병원 환자 소개·입원 알선을 전면 제외합니다(의료법 제27조 제3항).</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Q. 식대·상급침실은 왜 전액 본인부담인가요?</summary>
+          <div class="faq-body">
+            <p>장기요양급여비용에 포함되지 않는 비급여 항목이기 때문입니다. 급여 본인부담률(재가 15%, 시설 20% 등)은 급여비용에만 적용되고, 식사·간식, 상급침실(1·2인실), 이·미용, 기저귀 등 비급여는 100% 본인부담입니다. 기관마다 금액이 다르며 식대·간식은 30일 기준 월 27만~36만 원, 상급침실은 월 15만~30만 원 수준이 참고 범위입니다(공단 공개 비급여 등록값 민간 집계, 2026년 11월). 계약 전에 비급여 항목과 금액을 서면으로 확인하고, 임의 할인·페이백 제안은 거절하세요.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Q. 2027년 방문요양·주야간 세부 수가는 왜 미확정인가요?</summary>
+          <div class="faq-body">
+            <p>2027년 재가급여 월 한도액과 노인요양시설·공동생활가정·단기보호 1일 급여비용은 보건복지부 2026.10.30. 보도자료 붙임2로 확정됐지만, 방문요양(60·120·180·240분)과 주야간보호의 2027년 세부 1회·1일 수가는 별도 고시로 정해지기 때문에 아직 확정 발표 전입니다. 그래서 계산기에서 2027년을 고르면 방문요양·주야간보호는 2026년 수가 참고치와 월 한도액 기준 상한(2027년 1등급 일반 433,710원 등)으로 안내합니다. 2027년 1월 시행 전에 국민건강보험공단·보건복지부의 최종 고시를 확인하세요.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Q. 본인부담금을 깎아 준다는 곳, 합법인가요?</summary>
+          <div class="faq-body">
+            <p>불법입니다. 노인장기요양보험법 제35조 제5항·제6항은 장기요양기관이 영리를 목적으로 법정 본인부담금을 면제·감경하거나 금전·물품 등 이익을 제공·약속하며 수급자를 소개·알선·유인하는 행위를 금지합니다. 위반하면 지정취소·업무정지와 함께 2년 이하의 징역 또는 2천만 원 이하의 벌금(제67조)에 처해집니다. 이런 제안을 받으면 국민건강보험공단(1577-1000) 또는 관할 지자체·국민신문고에 신고하세요.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Q. 복지용구 160만 원 한도는 1월 1일에 초기화되나요?</summary>
+          <div class="faq-body">
+            <p>아니요. 복지용구 연 160만 원 한도(공단부담+본인부담 합산)는 달력 연도가 아니라 장기요양인정서의 최초 인정 유효기간 개시일부터 매 1년 단위로 산정됩니다. 예를 들어 개시일이 3월 1일이면 다음 해 2월 말까지가 한 기간이고, 유효기간이 갱신되면 새 기간에 따라 한도가 다시 산정됩니다. 재가급여 월 한도액과는 별도로 계산되고 한도를 넘은 금액은 전액 본인부담입니다. 잔여일·잔여한도는 <a href="welfare-equipment.html">복지용구 160만 계산기</a>에서 바로 확인하세요.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <p class="hint help-next">조건이 정리됐다면 아래 <a href="#request">3문항 비교 요청</a>에서 지역·시기·연락처 방식만 남겨 복붙용 요약을 만들어 두세요.</p>
+  </section>
+
   <!-- ===================== 3문항 비교 요청 폼 ===================== -->
   <section class="panel" id="request" aria-labelledby="request-title">
     <div class="section-head">
