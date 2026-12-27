@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="요양메이트 YoyangMate">
+  <defs>
+    <linearGradient id="cm-ic-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="0.55" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#115e59"/>
+    </linearGradient>
+    <radialGradient id="cm-ic-glow" cx="0.2" cy="0.12" r="0.8">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="118" fill="url(#cm-ic-g)"/>
+  <rect width="512" height="512" rx="118" fill="url(#cm-ic-glow)"/>
+  <path d="M256 408 C148 334 88 274 88 211 C88 158 128 120 178 120 C208 120 238 136 256 163 C274 136 304 120 334 120 C384 120 424 158 424 211 C424 274 364 334 256 408 Z" fill="#ffffff"/>
+  <path d="M150 245 H210 L234 196 L264 284 L288 245 H364" fill="none" stroke="#0f766e" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="388" cy="124" r="38" fill="#fbbf24" stroke="#ffffff" stroke-width="12"/>
+</svg>
