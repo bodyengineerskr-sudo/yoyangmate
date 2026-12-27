@@ -324,6 +324,20 @@ textarea.input { min-height: 96px; resize: vertical; line-height: 1.55; }
 .form-msg { font-size: 13px; border-radius: 11px; padding: 10px 12px; line-height: 1.55; }
 .form-msg.ok { background: var(--good-soft); border: 1px solid var(--line); color: var(--good); }
 .form-msg.err { background: var(--bad-soft); border: 1px solid var(--bad-line); color: var(--bad); }
+.form-msg.pending { background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); }
+/* v1.2 서버 연결 상태 배지 */
+.conn-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 700; line-height: 1.2; white-space: nowrap;
+  border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px;
+  background: var(--surface); color: var(--muted);
+}
+.conn-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #16a34a; flex-shrink: 0; }
+.conn-badge.is-local { color: #b45309; border-color: #f2d39b; background: var(--accent-soft); }
+.conn-badge.is-local::before { background: #d97706; }
+@media (max-width: 560px) {
+  .conn-badge { font-size: 10px; padding: 3px 7px; max-width: 42vw; overflow: hidden; text-overflow: ellipsis; }
+}
 
 /* ---------- hospital vs nursing home banner ---------- */
 .vs-banner { border-radius: var(--radius-lg); border: 1.5px solid var(--accent-line); background: var(--accent-soft); padding: clamp(15px, 2.6vw, 22px); }

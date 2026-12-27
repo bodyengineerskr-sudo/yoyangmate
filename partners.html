@@ -11,13 +11,22 @@
 <link rel="canonical" href="https://bodyengineerskr-sudo.github.io/yoyangmate/partners.html">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261227v12">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="요양메이트">
 <meta property="og:title" content="정액 입점 안내 — 요양메이트">
 <meta property="og:description" content="정상가 기준 정보 비교 · 정액 입점 · 할인·리베이트 연동 불가 서약 필수.">
 <meta property="og:url" content="https://bodyengineerskr-sudo.github.io/yoyangmate/partners.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://bodyengineerskr-sudo.github.io/yoyangmate/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="요양메이트 — 노인장기요양 본인부담금 10초 계산">
+<meta name="twitter:image" content="https://bodyengineerskr-sudo.github.io/yoyangmate/assets/og-card.png">
+<!-- GA4 gtag.js 전용 (측정 ID G-KG7DVPB35G) · GTM 컨테이너 미사용 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KG7DVPB35G"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KG7DVPB35G');</script>
 </head>
 <body>
 <a class="skip-link" href="#main">본문 바로가기</a>
@@ -57,7 +66,7 @@
       <p class="lede">요양메이트는 <strong>정상가(공단 고시 수가 · 공단 등록 비급여)</strong> 기준으로만 정보를 비교합니다. 입점은 <strong>정액</strong>만 가능하며, <strong>본인부담금 할인·리베이트·요양병원 입원 알선</strong>과 연동될 수 없습니다.</p>
     </div>
     <div class="notice notice-warn">
-      <strong>현재 입점 기관 0곳 — 가짜 입점 기관·가짜 후기를 게시하지 않습니다.</strong> 정식 입점 접수와 결제는 아직 열리지 않았습니다. 아래 신청 폼은 현재 <strong>내 브라우저에만 저장</strong>되는 준비 단계이며, 외부로 전송되지 않습니다.
+      <strong>현재 입점 기관 0곳 — 가짜 입점 기관·가짜 후기를 게시하지 않습니다.</strong> 정식 입점 심사·결제는 아직 열리지 않았습니다. 아래 신청 폼은 <strong>서버(Supabase) 접수</strong> 단계이며, 전송에 실패한 경우에만 이 브라우저에 임시 저장됩니다.
     </div>
     <div class="grid-3" style="margin-top:12px">
       <div class="stat-card"><div class="stat-label">입점 방식</div><div class="stat-value">정액만</div><div class="stat-sub">실적·건수 연동 성과형 수수료 없음</div></div>
@@ -131,8 +140,8 @@
   <section class="panel" id="pledge" aria-labelledby="pledge-title">
     <div class="section-head">
       <span class="kicker">할인·리베이트 연동 불가 서약</span>
-      <h2 id="pledge-title">입점 신청·서약 (로컬 저장)</h2>
-      <p class="lede">아래 4개 서약을 모두 확인해야 신청을 저장할 수 있습니다. 현재는 <strong>내 브라우저(localStorage · cm_agency_pledge)에만 저장</strong>되며 외부로 전송되지 않습니다.</p>
+      <h2 id="pledge-title">입점 신청·서약 (접수)</h2>
+      <p class="lede">아래 4개 서약을 모두 확인해야 신청을 접수할 수 있습니다. 제출하면 <strong>서버(Supabase)에 안전하게 접수</strong>되고 이 브라우저(localStorage · cm_agency_pledge)에도 백업 저장됩니다.</p>
     </div>
 
     <form id="pledge-form" novalidate>
@@ -179,11 +188,11 @@
 
       <label class="check-row" style="margin-top:12px">
         <input type="checkbox" id="org-consent">
-        <span>로컬 저장 동의 — 위 입력값은 현재 <b>내 브라우저에만 저장</b>되며 외부로 전송되지 않습니다. <a href="legal.html#privacy">개인정보처리방침</a></span>
+        <span>개인정보 수집·서버 접수 동의 — 위 입력값은 <b>서버(Supabase · 서울 리전)</b>에 접수·저장되고 이 브라우저에도 백업됩니다. <a href="legal.html#privacy">개인정보처리방침</a></span>
       </label>
 
       <div class="row" style="margin-top:12px">
-        <button class="btn btn-primary" type="submit" id="pledge-submit">서약 확인 · 신청 저장 (로컬)</button>
+        <button class="btn btn-primary" type="submit" id="pledge-submit">서약 확인 · 신청 접수</button>
         <button class="btn btn-ghost" type="button" id="pledge-clear">저장된 신청 삭제</button>
       </div>
 
@@ -225,8 +234,8 @@
   </div>
 </footer>
 
-<script src="data/config.js"></script>
+<script src="data/config.js?v=20261227v12"></script>
 <script src="data/ltc_rates_2026_2027.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=20261227v12"></script>
 </body>
 </html>

@@ -1,13 +1,19 @@
 /*!
- * app.js — 요양메이트 (YoyangMate) 공용 스크립트
- * · 완전 로컬 동작($0): 외부 전송 0건, localStorage 키는 cm_* 전용
- * · 페이지별 모듈은 대상 요소가 있을 때만 초기화됩니다.
+ * app.js — 요양메이트 (YoyangMate) 공용 스크립트 (v1.2)
+ * · 문의·입점 폼 제출 시 localStorage(cm_*)에 먼저 백업한 뒤 Supabase REST(care_leads · care_agencies)로 POST
+ * · 전송 실패 시에만 "이 브라우저에만 임시 저장"으로 정직하게 안내 · 계산·체크리스트·테마는 localStorage 전용
+ * · GA4는 gtag.js + 측정 ID(CFG.GA4_MEASUREMENT_ID)만 사용 · PII는 이벤트 파라미터로 보내지 않음
  */
 (function () {
   'use strict';
 
   var R = window.YOYANGMATE_RATES || null;
   var CFG = window.YOYANGMATE_CONFIG || {};
+  var SB_URL = String(CFG.SUPABASE_URL || '').replace(/\/+$/, '');
+  var SB_KEY = CFG.SUPABASE_ANON_KEY || '';
+  var GA4_ID = CFG.GA4_MEASUREMENT_ID || '';
+  var MSG_OK = '접수 완료 · 서버에 안전하게 저장되었습니다';
+  var MSG_LOCAL = '임시 저장됨 · 서버 전송에 실패해 이 브라우저에만 저장되었습니다 (다시 시도 가능)';
 
   var K_THEME = 'cm_theme';
   var K_LEADS = 'cm_leads';
@@ -77,6 +83,83 @@
     el.className = 'form-msg ' + type;
     el.textContent = text;
     el.hidden = false;
+  }
+
+  /* ---------------- v1.2 GA4 이벤트 · Supabase 실연동 도우미 ---------------- */
+  function trackEvent(name, params) {
+    try {
+      if (typeof window.gtag !== 'function') return;
+      var p = {};
+      if (params) {
+        for (var k in params) {
+          if (Object.prototype.hasOwnProperty.call(params, k)) p[k] = params[k];
+        }
+      }
+      if (GA4_ID) p.send_to = GA4_ID;
+      window.gtag('event', name, p);
+    } catch (e) {}
+  }
+
+  function sbConfigured() { return !!(SB_URL && SB_KEY); }
+
+  function sbInsert(table, payload) {
+    if (!sbConfigured()) return Promise.resolve({ ok: false, status: 0, skipped: true });
+    return fetch(SB_URL + '/rest/v1/' + table, {
+      method: 'POST',
+      headers: {
+        'apikey': SB_KEY,
+        'Authorization': 'Bearer ' + SB_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      var ok = res.status === 201 || res.status === 200 || res.status === 204;
+      return { ok: ok, status: res.status };
+    }).catch(function () {
+      return { ok: false, status: 0 };
+    });
+  }
+
+  function setConnBadge(mode) {
+    var el = document.getElementById('conn-badge');
+    if (!el) return;
+    var live = mode !== 'local' && sbConfigured();
+    el.textContent = live ? '서버 연결됨 · Supabase' : '로컬 임시 저장';
+    el.className = 'conn-badge' + (live ? '' : ' is-local');
+    el.setAttribute('data-state', live ? 'live' : 'local');
+  }
+
+  function initConnBadge() {
+    var tools = document.querySelector('.header-tools');
+    if (!tools) return;
+    var el = document.getElementById('conn-badge');
+    if (!el) {
+      el = document.createElement('span');
+      el.id = 'conn-badge';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      el.title = sbConfigured()
+        ? '문의·입점 폼은 Supabase 서버에 안전하게 접수됩니다. 전송 실패 시에만 이 브라우저에 임시 저장됩니다.'
+        : '서버 미연결 · 이 브라우저에만 임시 저장됩니다.';
+      tools.insertBefore(el, tools.firstChild);
+    }
+    setConnBadge(sbConfigured() ? 'live' : 'local');
+  }
+
+  function initOutboundTracking() {
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('tel:') === 0) {
+        trackEvent('tel_click', { link_scope: a.closest('#help') ? 'help' : 'page' });
+      } else if (/^https?:\/\//i.test(href) && a.getAttribute('target') === '_blank') {
+        var host = '';
+        try { host = new URL(href).hostname; } catch (e) {}
+        trackEvent('portal_click', { domain: host });
+      }
+    });
   }
 
   /* ---------------- theme ---------------- */
@@ -483,6 +566,12 @@
   function initCalc() {
     if (!$('calc-app') || !R) return;
     calcState = defaultCalcState();
+    var calcTracked = false;
+    function trackCalcComplete() {
+      if (calcTracked) return;
+      calcTracked = true;
+      trackEvent('calc_complete', { tool: 'copay_calc', calc_year: calcState.year, service: calcState.service });
+    }
 
     var seg = $('calc-year-seg');
     if (seg) {
@@ -491,12 +580,13 @@
         if (!b) return;
         calcState.year = b.getAttribute('data-year-btn');
         renderCalc();
+        trackCalcComplete();
       });
     }
 
     var controls = $('calc-controls');
     if (controls) {
-      controls.addEventListener('click', function (ev) {
+      controls.addEventListener('click', function (ev) { 
         var t = ev.target.closest('[data-act]');
         if (!t || t.disabled) return;
         var act = t.getAttribute('data-act');
@@ -514,9 +604,11 @@
           if (lim) calcState[tgt] = clampInt((parseInt(calcState[tgt], 10) || 0) + delta, lim[0], lim[1]);
         }
         renderCalc();
+        trackCalcComplete();
       });
       controls.addEventListener('change', function (ev) {
         var id = ev.target && ev.target.id;
+        trackCalcComplete();
         if (id === 'opt-food') { calcState.food = !!ev.target.checked; renderCalc(); }
         else if (id === 'opt-room') { calcState.room = !!ev.target.checked; renderCalc(); }
         else if (ev.target && ev.target.getAttribute && ev.target.getAttribute('data-inp')) {
@@ -546,6 +638,12 @@
       return value.replace(/[^0-9]/g, '').length >= 8;
     }
 
+    function summaryNote(lead) {
+      if (lead.serverState === 'ok') return '※ 이 요청은 서버(Supabase)에 안전하게 접수·저장되었습니다.';
+      if (lead.serverState === 'local') return '※ 서버 전송에 실패해 이 브라우저(localStorage)에만 임시 저장되었습니다. 다시 시도할 수 있습니다.';
+      return '※ 이 요청은 이 브라우저(localStorage)에 먼저 백업 저장되었습니다.';
+    }
+
     function buildSummary(lead) {
       var calcLine = '2026년 기준';
       if (calcState) {
@@ -559,7 +657,7 @@
         '· 관심 계산: ' + calcLine,
         '· 저장 시각: ' + lead.createdAt,
         '',
-        '※ 이 요청은 내 브라우저(localStorage)에만 저장되었으며 외부로 전송되지 않았습니다.',
+        summaryNote(lead),
         '※ 요양메이트는 요양병원 입원 알선이나 본인부담금 할인·페이백을 제공하지 않습니다.'
       ].join('\n');
     }
@@ -590,7 +688,8 @@
         contactType: ctype,
         contactValue: cval,
         calc: calcState ? (calcState.year + ' / ' + calcState.grade + ' / ' + calcState.copay + ' / ' + calcState.service) : '',
-        consent: true
+        consent: true,
+        serverState: 'pending'
       };
       leads.push(lead);
       var saved = safeSet(K_LEADS, JSON.stringify(leads));
@@ -598,8 +697,43 @@
 
       summary.value = buildSummary(lead);
       out.hidden = false;
-      flash(msg, 'ok', '내 브라우저에만 저장되었습니다(외부 전송 0건 · 누적 ' + leads.length + '건). 아래 복붙 요약을 상담 때 사용하세요.');
       form.setAttribute('data-lead-count', String(leads.length));
+      flash(msg, 'pending', '서버로 전송 중입니다…');
+      var submitBtn = $('lead-submit');
+      if (submitBtn) submitBtn.disabled = true;
+
+      var calcLine = '2026년 기준';
+      if (calcState) {
+        calcLine = calcState.year + '년 · ' + gradeLabel(calcState.grade) + ' · ' + copayLabel(calcState.copay) +
+          ' · ' + (calcState.service === 'facility' ? '시설급여' : '재가급여');
+      }
+      var payload = {
+        region: region.slice(0, 60),
+        preferred_when: String(when).slice(0, 60),
+        contact_type: ctype,
+        contact_value: cval.slice(0, 80),
+        calc_summary: calcLine.slice(0, 300),
+        consent: true,
+        source: 'web'
+      };
+      sbInsert(CFG.TABLE_LEADS || 'care_leads', payload).then(function (r) {
+        if (submitBtn) submitBtn.disabled = false;
+        lead.serverState = r.ok ? 'ok' : 'local';
+        var stored = readJson(K_LEADS, []);
+        if (Array.isArray(stored)) {
+          for (var i = 0; i < stored.length; i++) if (stored[i].id === lead.id) stored[i].serverState = lead.serverState;
+          safeSet(K_LEADS, JSON.stringify(stored));
+        }
+        summary.value = buildSummary(lead);
+        if (r.ok) {
+          flash(msg, 'ok', MSG_OK);
+          setConnBadge('live');
+        } else {
+          flash(msg, 'err', MSG_LOCAL);
+          setConnBadge('local');
+        }
+        trackEvent('lead_submit', { form: 'care_leads', result: r.ok ? 'server' : (sbConfigured() ? 'fallback' : 'local') });
+      });
     });
 
     var copyBtn = $('lead-copy');
@@ -805,9 +939,17 @@
       outEl.setAttribute('data-status', status);
     }
 
+    var welfareTracked = false;
     [startEl, usedEl, copayEl, priceEl].forEach(function (el) {
-      el.addEventListener('input', compute);
-      el.addEventListener('change', compute);
+      function onWelfareChange() {
+        compute();
+        if (!welfareTracked) {
+          welfareTracked = true;
+          trackEvent('calc_complete', { tool: 'welfare_cap' });
+        }
+      }
+      el.addEventListener('input', onWelfareChange);
+      el.addEventListener('change', onWelfareChange);
     });
     compute();
   }
@@ -822,6 +964,12 @@
     var out = $('pledge-output');
     var summary = $('pledge-summary');
 
+    function summaryNote(p) {
+      if (p.serverState === 'ok') return '※ 이 신청은 서버(Supabase)에 안전하게 접수·저장되었습니다.';
+      if (p.serverState === 'local') return '※ 서버 전송에 실패해 이 브라우저(localStorage)에만 임시 저장되었습니다. 다시 시도할 수 있습니다.';
+      return '※ 이 신청은 이 브라우저(localStorage)에 먼저 백업 저장되었습니다.';
+    }
+
     function buildSummary(p) {
       return [
         '[요양메이트 입점 신청·서약 요약]',
@@ -832,7 +980,7 @@
         '· 서약: ' + p.pledges.length + '개 항목 모두 동의(할인·리베이트 연동 불가 포함)',
         '· 저장 시각: ' + p.createdAt,
         '',
-        '※ 이 신청은 내 브라우저(localStorage)에만 저장되었으며 외부로 전송되지 않았습니다.',
+        summaryNote(p),
         '※ 정식 입점 심사·결제는 별도 절차가 준비된 뒤 진행됩니다.'
       ].join('\n');
     }
@@ -850,9 +998,9 @@
       var consent = $('org-consent').checked;
 
       if (name.length < 2) { flash(msg, 'err', '기관명을 입력해 주세요.'); $('org-name').focus(); return; }
-      if (pledges.length !== checks.length) { flash(msg, 'err', '할인·리베이트 연동 불가 서약을 포함해 모든 항목에 동의해 주세요.'); return; }
-      if (!contact) { flash(msg, 'err', '담당 연락처를 입력해 주세요.'); $('org-contact').focus(); return; }
-      if (!consent) { flash(msg, 'err', '로컬 저장 동의에 체크해 주세요.'); $('org-consent').focus(); return; }
+      if (pledges.length !== checks.length || pledges.length !== 4) { flash(msg, 'err', '할인·리베이트 연동 불가 서약을 포함해 모든 항목에 동의해 주세요.'); return; }
+      if (contact.length < 3) { flash(msg, 'err', '담당 연락처를 입력해 주세요.'); $('org-contact').focus(); return; }
+      if (!consent) { flash(msg, 'err', '개인정보 수집·서버 접수 동의에 체크해 주세요.'); $('org-consent').focus(); return; }
 
       var list = readJson(K_PLEDGE, []);
       if (!Array.isArray(list)) list = [];
@@ -861,15 +1009,47 @@
         createdAt: stamp(),
         name: name, orgType: orgType, regno: regno,
         contactType: ctype, contact: contact,
-        pledges: pledges, consent: true
+        pledges: pledges, consent: true,
+        serverState: 'pending'
       };
       list.push(rec);
       if (!safeSet(K_PLEDGE, JSON.stringify(list))) { flash(msg, 'err', '브라우저 저장소를 사용할 수 없어 저장하지 못했어요.'); return; }
 
       summary.value = buildSummary(rec);
       out.hidden = false;
-      flash(msg, 'ok', '브라우저에만 저장되었습니다(외부 전송 0건 · 누적 ' + list.length + '건). 정식 접수·결제는 아직 열리지 않았습니다.');
       form.setAttribute('data-pledge-count', String(list.length));
+      flash(msg, 'pending', '서버로 전송 중입니다…');
+      var pbtn = $('pledge-submit');
+      if (pbtn) pbtn.disabled = true;
+
+      var payload = {
+        org_name: name.slice(0, 80),
+        org_type: orgType,
+        reg_no: regno ? regno.slice(0, 60) : null,
+        contact_type: ctype,
+        contact_value: contact.slice(0, 80),
+        pledges: pledges.slice(0, 4),
+        consent: true,
+        status: 'pending'
+      };
+      sbInsert(CFG.TABLE_AGENCIES || 'care_agencies', payload).then(function (r) {
+        if (pbtn) pbtn.disabled = false;
+        rec.serverState = r.ok ? 'ok' : 'local';
+        var storedP = readJson(K_PLEDGE, []);
+        if (Array.isArray(storedP)) {
+          for (var j = 0; j < storedP.length; j++) if (storedP[j].id === rec.id) storedP[j].serverState = rec.serverState;
+          safeSet(K_PLEDGE, JSON.stringify(storedP));
+        }
+        summary.value = buildSummary(rec);
+        if (r.ok) {
+          flash(msg, 'ok', MSG_OK);
+          setConnBadge('live');
+        } else {
+          flash(msg, 'err', MSG_LOCAL);
+          setConnBadge('local');
+        }
+        trackEvent('partner_submit', { form: 'care_agencies', result: r.ok ? 'server' : (sbConfigured() ? 'fallback' : 'local') });
+      });
     });
 
     var copyBtn = $('pledge-copy');
@@ -922,15 +1102,19 @@
         else setStatus('복사가 차단되었어요. 질문을 길게 눌러 직접 복사해 주세요.');
       });
     }
-    $$('.help-q-copy', root).forEach(function (btn) {
+    $$('.help-q-copy', root).forEach(function (btn, idx) {
       btn.addEventListener('click', function () {
         var q = btn.closest ? btn.closest('.help-q') : null;
         onCopy(q ? qText(q) : '', btn, '질문 1개를 복사했습니다.');
+        trackEvent('help_copy_question', { question_index: idx + 1 });
       });
     });
     var allBtn = $('help-copy-all');
     if (allBtn) {
-      allBtn.addEventListener('click', function () { onCopy(allText(), allBtn, '3질문 전체를 복사했습니다.'); });
+      allBtn.addEventListener('click', function () {
+        onCopy(allText(), allBtn, '3질문 전체를 복사했습니다.');
+        trackEvent('help_copy_all', { question_count: qEls.length });
+      });
     }
     var checks = $$('.help-q-check', root);
     function updateCount() {
@@ -948,6 +1132,8 @@
 
   /* ---------------- boot ---------------- */
   function boot() {
+    initConnBadge();
+    initOutboundTracking();
     initTheme();
     initCalc();
     initLeadForm();

@@ -4,20 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>법적 고지 · 출처 · 개인정보처리방침 — 요양메이트</title>
-<meta name="description" content="요양메이트 법적 고지 — 노인장기요양보험법·의료법·표시광고법 근거, 요양원(노인요양시설)과 요양병원(의료기관) 구분, 2026·2027 수가 출처와 기준일, 개인정보처리방침(로컬 저장 고지), 불법 본인부담금 할인·리베이트 신고 안내(국민건강보험공단 1577-1000·지자체).">
+<meta name="description" content="요양메이트 법적 고지 — 노인장기요양보험법·의료법·표시광고법 근거, 요양원(노인요양시설)과 요양병원(의료기관) 구분, 2026·2027 수가 출처와 기준일, 개인정보처리방침(로컬 저장·Supabase 접수·GA4 안내), 불법 본인부담금 할인·리베이트 신고 안내(국민건강보험공단 1577-1000·지자체).">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0f766e">
 <script>try{if(localStorage.getItem('cm_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <link rel="canonical" href="https://bodyengineerskr-sudo.github.io/yoyangmate/legal.html">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261227v12">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="요양메이트">
 <meta property="og:title" content="법적 고지 · 출처 · 개인정보처리방침 — 요양메이트">
 <meta property="og:description" content="법령 근거, 요양원 vs 요양병원 구분, 출처·기준일, 개인정보처리방침, 불법 할인·리베이트 신고 안내.">
 <meta property="og:url" content="https://bodyengineerskr-sudo.github.io/yoyangmate/legal.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://bodyengineerskr-sudo.github.io/yoyangmate/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="요양메이트 — 노인장기요양 본인부담금 10초 계산">
+<meta name="twitter:image" content="https://bodyengineerskr-sudo.github.io/yoyangmate/assets/og-card.png">
+<!-- GA4 gtag.js 전용 (측정 ID G-KG7DVPB35G) · GTM 컨테이너 미사용 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KG7DVPB35G"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KG7DVPB35G');</script>
 </head>
 <body>
 <a class="skip-link" href="#main">본문 바로가기</a>
@@ -158,18 +167,19 @@
   </section>
 
   <section class="panel legal-body" id="privacy" aria-labelledby="privacy-title">
-    <h2 id="privacy-title">6. 개인정보처리방침 (로컬 저장 고지)</h2>
+    <h2 id="privacy-title">6. 개인정보처리방침</h2>
     <div class="legal-box">
-      <strong>요양메이트는 현재 서버가 없는 로컬 모드($0)로 동작하며, 이용자가 입력한 정보를 외부로 전송하지 않습니다.</strong>
+      <strong>요양메이트는 이용자가 문의·입점 폼을 직접 제출하고 동의한 경우에만 최소한의 정보를 Supabase(서울 리전) 데이터베이스에 저장합니다. 계산기·체크리스트·테마 설정은 이전과 같이 내 브라우저(localStorage)에만 저장됩니다.</strong>
     </div>
     <ul>
-      <li><strong>수집 항목</strong> — 비교 요청 3문항: 거주 지역, 희망 시기, 연락처 방식 및 값. 입점 신청(선택): 기관명, 기관 유형, 지정·등록번호(선택), 담당 연락처. 그 밖의 체크리스트·테마 설정.</li>
-      <li><strong>수집 목적</strong> — 비교 요청 정리·상담 준비, 입점 서약 확인 준비, 화면 설정(다크모드) 유지.</li>
-      <li><strong>저장 위치·방법</strong> — 이용자 브라우저의 localStorage에만 저장합니다(<code>cm_leads</code>, <code>cm_agency_pledge</code>, <code>cm_checklist</code>, <code>cm_theme</code>). 외부 서버 전송 0건, 쿠키·광고·분석 도구 없음.</li>
-      <li><strong>보유 기간</strong> — 이용자가 브라우저에서 삭제할 때까지(로컬 저장). 각 폼의 '저장된 요청 삭제' 버튼 또는 브라우저 사이트 데이터 삭제로 즉시 지울 수 있습니다.</li>
-      <li><strong>최소 수집 원칙</strong> — 주민등록번호·건강정보·계좌정보 등 민감정보는 수집하지 않습니다. 연락처는 입력한 목적(비교 요청·입점 서약)에만 사용합니다.</li>
-      <li><strong>이용자 권리</strong> — 언제든지 저장된 정보를 조회(요약·JSON 내려받기)하거나 삭제할 수 있습니다.</li>
-      <li><strong>향후 서버 연동 시</strong> — 문의 접수 등 서버 저장 기능을 열 경우, 사전에 별도 동의 절차와 전송 항목·목적·보유 기간·암호화(HTTPS) 안내를 이 페이지에 게시한 뒤에만 시행합니다.</li>
+      <li><strong>수집 항목</strong> — ① 비교 요청(제출 시): 거주 지역, 희망 시기, 연락처 방식 및 값, 관심 계산 요약(선택). ② 입점 신청(제출 시): 기관명, 기관 유형, 지정·등록번호(선택), 담당 연락처, 서약 4개 항목 동의 여부. ③ 브라우저에만 저장: 계산 입력·체크리스트·테마 설정.</li>
+      <li><strong>수집 목적</strong> — 비교 요청 접수·상담 준비, 입점 서약 확인·입점 심사 준비, 화면 설정(다크모드) 유지.</li>
+      <li><strong>서버 저장(문의·입점 제출 시)</strong> — 제출 버튼을 누르고 동의한 경우에만 Supabase(<code>ap-northeast-2</code> · 서울 리전) 데이터베이스의 <code>care_leads</code>·<code>care_agencies</code> 테이블에 위 최소 항목을 저장합니다. 모든 전송은 HTTPS로 암호화됩니다. 데이터베이스는 공개(anon) 키에 INSERT만 허용하고 조회(SELECT)·수정·삭제는 차단하는 RLS 보안 정책으로 운영되어, 다른 이용자의 입력 내용은 열람할 수 없습니다.</li>
+      <li><strong>브라우저 저장(로컬)</strong> — 서버 전송 전 입력 백업과 계산기·체크리스트·테마 설정은 브라우저 localStorage(<code>cm_leads</code>, <code>cm_agency_pledge</code>, <code>cm_checklist</code>, <code>cm_theme</code>)에만 저장됩니다. 서버 전송에 실패하면 이 브라우저에만 임시 저장되며 다시 시도할 수 있습니다.</li>
+      <li><strong>보관 기간·파기</strong> — 서버에 접수된 문의·입점 신청 정보는 목적 달성(상담·입점 심사) 후 지체 없이 파기합니다. 브라우저 저장 데이터는 각 폼의 삭제 버튼 또는 브라우저 사이트 데이터 삭제로 언제든 즉시 지울 수 있습니다.</li>
+      <li><strong>방문 통계(GA4)</strong> — Google Analytics 4(GA4)로 익명 이용 통계(페이지뷰·버튼 클릭 등)를 수집합니다. 연락처·이메일 등 개인을 식별할 수 있는 정보는 전송하지 않으며, 쿠키 기반 수집을 브라우저에서 차단하거나 Google Analytics 차단(opt-out) 도구로 거부할 수 있습니다. 수집된 통계 정보는 Google의 미국 등 해외 서버에서 처리될 수 있습니다.</li>
+      <li><strong>최소 수집 원칙</strong> — 주민등록번호·건강기록·계좌정보 등 민감정보는 수집하지 않습니다. 연락처는 입력한 목적(비교 요청 접수·입점 신청)에만 사용합니다.</li>
+      <li><strong>이용자 권리</strong> — 브라우저 저장 정보는 요약·JSON 내려받기로 언제든 조회하거나 삭제할 수 있습니다. 서버에 접수된 본인 정보의 열람·삭제도 접수 시 남긴 연락처로 요청할 수 있으며, 본인 확인 후 지체 없이 처리합니다.</li>
     </ul>
   </section>
 
@@ -229,8 +239,8 @@
   </div>
 </footer>
 
-<script src="data/config.js"></script>
+<script src="data/config.js?v=20261227v12"></script>
 <script src="data/ltc_rates_2026_2027.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=20261227v12"></script>
 </body>
 </html>
