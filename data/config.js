@@ -13,5 +13,9 @@ window.YOYANGMATE_CONFIG = {
   SUPABASE_ANON_KEY: "",
   TABLE_LEADS: "care_leads",
   TABLE_AGENCIES: "care_agencies",
-  MODE: "local"
+  MODE: "local",
+
+  /* 수동 연결(컨시어지) 외부 연락처 슬롯 — 지금은 비워 둠(화면 미노출 · 추후 확장용) */
+  CONCIERGE_CHANNEL_URL: "",
+  CONCIERGE_LABEL: ""
 };
