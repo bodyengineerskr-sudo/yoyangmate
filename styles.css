@@ -496,3 +496,68 @@ section[id] { scroll-margin-top: 124px; }
   .help-contact-actions { width: 100%; }
   .help-contact-actions .btn { flex: 1 1 auto; }
 }
+/* ==========================================================================
+   v1.3 내 주변 가장 가까운 3곳 (#nearby) — 거리순 Top 3 카드 + 필터 칩
+   ========================================================================== */
+.nearby-panel { scroll-margin-top: 12px; }
+.nearby-search { display: grid; gap: 8px; min-width: 0; }
+.nearby-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.nearby-status { font-size: 13px; font-weight: 700; color: var(--brand-2, var(--brand)); line-height: 1.5; min-width: 0; }
+.nearby-gps-note { margin: 0; }
+.nearby-fallback { border-top: 1px dashed var(--line); padding-top: 10px; display: grid; gap: 6px; min-width: 0; }
+.nearby-fields { display: grid; grid-template-columns: minmax(0, 160px) minmax(0, 1fr) auto; gap: 8px; align-items: center; min-width: 0; }
+.nearby-fields .input { min-width: 0; }
+.nearby-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.nearby-chip {
+  display: inline-flex; align-items: center; gap: 4px; font-family: inherit;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+  color: var(--text); font-size: 12.5px; font-weight: 800; padding: 6px 12px; min-height: 36px;
+  cursor: pointer; line-height: 1.2;
+}
+.nearby-chip:hover { border-color: var(--brand); }
+.nearby-chip.is-active { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+.nearby-chip-sep { width: 1px; height: 20px; background: var(--line); margin: 0 2px; }
+.nearby-meta { margin: 0; }
+.nearby-result { margin-top: 12px; display: grid; gap: 10px; min-width: 0; }
+.nearby-empty {
+  margin: 0; padding: 14px; border: 1px dashed var(--line); border-radius: var(--radius-sm);
+  color: var(--muted); font-size: 13.5px; line-height: 1.55; background: var(--surface-2);
+}
+.nearby-list { display: grid; gap: 10px; min-width: 0; }
+.nearby-card {
+  display: grid; gap: 7px; min-width: 0;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 13px 14px;
+}
+.nearby-card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+.nearby-badge {
+  display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 800;
+  border-radius: 999px; padding: 3px 9px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--muted); white-space: nowrap;
+}
+.nearby-badge.is-partner { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+.nearby-dist {
+  display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 800;
+  border-radius: 999px; padding: 3px 10px; background: var(--brand-soft); color: var(--brand-2, var(--brand));
+  white-space: nowrap;
+}
+.nearby-name { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; word-break: keep-all; overflow-wrap: anywhere; }
+.nearby-addr { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
+.nearby-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.nearby-tag {
+  font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 2px 8px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text);
+}
+.nearby-note { margin: 0; font-size: 12px; color: var(--warn); font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+.nearby-actions { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.nearby-actions .btn { min-width: 0; white-space: normal; text-align: center; }
+.nearby-copy-status { font-size: 12px; font-weight: 700; color: var(--good); min-height: 0; }
+.nearby-copy-status:empty { display: none; }
+.nearby-count { margin: 0; text-align: center; }
+.nearby-more-row { display: flex; justify-content: center; }
+@media (max-width: 620px) {
+  .nearby-fields { grid-template-columns: 1fr; }
+  .nearby-fields .btn { width: 100%; }
+  .nearby-row .btn { width: 100%; }
+  .nearby-actions .btn { flex: 1 1 calc(50% - 6px); }
+}

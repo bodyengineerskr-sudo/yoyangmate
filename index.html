@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://bodyengineerskr-sudo.github.io/yoyangmate/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="styles.css?v=20261227v12">
+<link rel="stylesheet" href="styles.css?v=20261227v13">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="요양메이트">
@@ -236,6 +236,49 @@
       </div>
 
       <p class="calc-legal-note" id="calc-legal-copy"><strong>요양메이트는 노인장기요양보험 관련 공공 정보 안내 및 장기요양기관·복지용구 사업소의 정보 비교를 돕는 플랫폼입니다. 의료기관(요양병원) 환자 소개·알선이나 법정 본인부담금의 할인·면제·페이백을 일절 제공·중개하지 않습니다. 계산 결과는 국민건강보험공단 2026년 고시(및 2027년 보건복지부 확정 발표) 기준 추정치이며, 실제 청구 금액은 이용 시간·수가·비급여 항목에 따라 달라집니다. 최종 자격과 비용은 국민건강보험공단(1577-1000) 및 해당 기관에서 직접 확인하십시오.</strong></p>
+    </div>
+  </section>
+
+  <!-- ===================== v1.3 내 주변 가장 가까운 3곳 ===================== -->
+  <section class="panel nearby-panel" id="nearby" aria-labelledby="nearby-title">
+    <div class="section-head">
+      <span class="kicker">내 주변 3곳 · 공공데이터</span>
+      <h2 id="nearby-title">📍 내 주변 가장 가까운 3곳 찾기</h2>
+      <p class="lede">전국 장기요양기관 <strong>30,594곳</strong>(2026-06-10 기준) 중 <strong>내 위치나 고른 지역에서 가장 가까운 3곳</strong>만 보여 드립니다. 업체 전체 목록은 나열하지 않아요.</p>
+    </div>
+
+    <div class="nearby-search">
+      <div class="nearby-row">
+        <button type="button" class="btn btn-primary" id="nearby-gps-btn">📍 내 위치(GPS)로 가까운 3곳 찾기</button>
+        <span class="nearby-status" id="nearby-status" role="status" aria-live="polite"></span>
+      </div>
+      <p class="hint nearby-gps-note">위치 좌표(GPS)는 이 브라우저 안에서만 가까운 순서 계산에 사용되며 서버로 전송·저장되지 않습니다.</p>
+
+      <div class="nearby-fallback">
+        <p class="hint">위치 권한이 없거나 PC라면 — 시·도를 고르고 동·도로명·기관명을 입력해 검색하세요.</p>
+        <div class="nearby-fields">
+          <select class="input" id="nearby-sido" aria-label="시·도 선택">
+            <option value="">시·도 선택</option>
+          </select>
+          <input class="input" id="nearby-q" type="search" placeholder="예: 해운대, 분당, 기관명" aria-label="지역·기관명 검색어" autocomplete="off" maxlength="40">
+          <button type="button" class="btn btn-ghost" id="nearby-search-btn">가까운 3곳 검색</button>
+        </div>
+      </div>
+
+      <div class="nearby-chips" id="nearby-chips" role="group" aria-label="기관 유형 필터">
+        <button type="button" class="nearby-chip is-active" data-type="all" aria-pressed="true">전체</button>
+        <button type="button" class="nearby-chip" data-type="요양시설" aria-pressed="false">요양시설</button>
+        <button type="button" class="nearby-chip" data-type="방문요양" aria-pressed="false">방문요양</button>
+        <button type="button" class="nearby-chip" data-type="주야간보호" aria-pressed="false">주야간보호</button>
+        <button type="button" class="nearby-chip" data-type="복지용구" aria-pressed="false">복지용구</button>
+        <button type="button" class="nearby-chip" data-type="치매전담" aria-pressed="false">치매전담</button>
+      </div>
+
+      <p class="hint nearby-meta">출처: 국민건강보험공단 장기요양기관 시설별 현황(2026-06-10) · 치매관련급여 제공 기관(2025-08-07) · <strong>전화번호는 공식 검색·네이버지도에서 확인</strong>(원본 전국 파일에 전화번호 없음) · '약 N km · 행정구역 중심 기준'은 행정구역 중심 근사 좌표입니다.</p>
+    </div>
+
+    <div class="nearby-result" id="nearby-result">
+      <p class="nearby-empty" id="nearby-empty">위치 버튼을 누르거나 시·도를 골라 검색하면 가장 가까운 3곳을 보여 드립니다.</p>
     </div>
   </section>
 
@@ -485,8 +528,9 @@
   </div>
 </footer>
 
-<script src="data/config.js?v=20261227v12"></script>
+<script src="data/config.js?v=20261227v13"></script>
 <script src="data/ltc_rates_2026_2027.js"></script>
-<script src="app.js?v=20261227v12"></script>
+<script src="app.js?v=20261227v13"></script>
+<script src="nearby.js?v=20261227v13"></script>
 </body>
 </html>
