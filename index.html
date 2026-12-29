@@ -78,6 +78,31 @@
   ]
 }
 </script>
+<!-- AEO 100 (2026-12-29): WebSite + Organization JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://bodyengineerskr-sudo.github.io/yoyangmate/#website",
+      "name": "요양메이트",
+      "alternateName": "YoyangMate",
+      "url": "https://bodyengineerskr-sudo.github.io/yoyangmate/",
+      "inLanguage": "ko-KR",
+      "description": "노인장기요양 2026년 고시와 2027년 확정 수가를 비교해 등급별 재가급여 월 한도액(1등급 2,891,400원~인지지원 700,200원)·요양원 1일 급여비용·본인부담금(재가 15%, 시설 20%)·복지용구 연 160만 원 한도를 계산하고 내 주변 장기요양기관 3곳을 찾는 무료 공공 정보 안내."
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://bodyengineerskr-sudo.github.io/yoyangmate/#organization",
+      "name": "요양메이트",
+      "alternateName": "YoyangMate",
+      "url": "https://bodyengineerskr-sudo.github.io/yoyangmate/",
+      "description": "요양메이트는 노인장기요양보험 공공 정보 안내와 장기요양기관·복지용구 사업소 정보 비교를 돕는 독립 민간 플랫폼이다. 국민건강보험공단·보건복지부와 무관하며, 요양병원 환자 알선이나 본인부담금 할인·면제·페이백을 제공하지 않는다."
+    }
+  ]
+}
+</script>
 <meta property="og:image" content="https://bodyengineerskr-sudo.github.io/yoyangmate/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -217,8 +242,8 @@
   <section class="panel" id="calc" aria-labelledby="calc-title">
     <div class="section-head">
       <span class="kicker">10초 무료 진단</span>
-      <h2 id="calc-title">월 본인부담금 10초 계산기</h2>
-      <p class="lede"><strong>등급 · 본인부담 유형 · 서비스 유형 · 세부 선택</strong> 4번만 누르면 급여 본인부담과 비급여 포함 체감 총액 범위를 바로 계산합니다. 상단에서 <strong>2026년 ↔ 2027년</strong> 확정 수가를 전환해 볼 수 있어요.</p>
+      <h2 id="calc-title">2027년 장기요양 재가급여 월 한도액과 본인부담금은 얼마인가요?</h2>
+      <p class="lede"><strong>등급 · 본인부담 유형 · 서비스 유형 · 세부 선택</strong> 4번만 누르면 급여 본인부담과 비급여 포함 체감 총액을 계산합니다. 2027년 재가급여 월 한도액은 1등급 2,891,400원~인지지원등급 700,200원이고, 본인부담률은 재가 15%·시설 20%(감경 9%·12%, 6%·8%)입니다. 상단에서 <strong>2026년 ↔ 2027년</strong> 확정 수가를 전환할 수 있으며, 결과는 공단 고시 기준 추정치이므로 실제 청구액은 기관에서 확인하세요.</p>
     </div>
 
     <div id="calc-app">
@@ -478,7 +503,7 @@
 
   <!-- ===================== 요양원 vs 요양병원 구분 배너 ===================== -->
   <section class="vs-banner" aria-labelledby="vs-title">
-    <h2 class="vs-banner-head" id="vs-title">⚠️ 요양원과 요양병원은 완전히 다릅니다</h2>
+    <h2 class="vs-banner-head" id="vs-title">⚠️ 요양원과 요양병원은 어떻게 다른가요?</h2>
     <div class="vs-cols">
       <div class="vs-col ok">
         <span class="vs-tag">정보 비교 대상</span>
@@ -512,7 +537,7 @@
 <section class="panel" id="guides" aria-labelledby="guides-title">
   <div class="section-head">
     <span class="kicker">가이드</span>
-    <h2 id="guides-title">2027 장기요양 비용·신청 가이드</h2>
+    <h2 id="guides-title">2027 장기요양등급 신청 절차와 준비물은 무엇인가요?</h2>
     <p class="lede">2027년 재가급여 월 한도액과 장기요양등급 신청 절차를 한 페이지에 정리했습니다.</p>
   </div>
   <div class="grid-2">
@@ -545,6 +570,26 @@
         <a href="legal.html#report">불법 할인·리베이트 신고</a>
       </nav>
     </div>
+    <!-- ▼ MATE_FAMILY_SNIPPET:yoyangmate ▼ -->
+    <style>
+    .mate-family{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:14px 0 4px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;line-height:1.5;color:var(--muted);word-break:keep-all}
+    .mate-family__label{font-weight:700;letter-spacing:.01em}
+    .mate-family a{color:var(--text);font-weight:600;text-decoration:none;white-space:nowrap;padding:2px 0;border-bottom:1px solid transparent}
+    .mate-family a:hover,.mate-family a:focus-visible{color:var(--brand);border-bottom-color:var(--brand)}
+    .mate-family a:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:3px}
+    .mate-family__self{color:var(--brand);font-weight:800;white-space:nowrap}
+    @media (max-width:430px){.mate-family{gap:4px 10px;font-size:12px}}
+    </style>
+    <nav class="mate-family" aria-label="메이트 패밀리">
+      <span class="mate-family__label">메이트 패밀리</span>
+      <a href="https://bodyengineerskr-sudo.github.io/stock-compare-hub/?utm_source=yoyangmate&amp;utm_medium=footer&amp;utm_campaign=mate_family" target="_blank" rel="noopener" data-mf="jusikmate">주식메이트</a>
+      <span class="mate-family__self" aria-current="page">요양메이트</span>
+      <a href="https://bodyengineerskr-sudo.github.io/safetylawmate-site/?utm_source=yoyangmate&amp;utm_medium=footer&amp;utm_campaign=mate_family" target="_blank" rel="noopener" data-mf="safetylawmate">안전법규메이트</a>
+      <a href="https://bodyengineerskr-sudo.github.io/jeongbimate/?utm_source=yoyangmate&amp;utm_medium=footer&amp;utm_campaign=mate_family" target="_blank" rel="noopener" data-mf="jeongbimate">정비메이트</a>
+      <a href="https://bodyengineerskr-sudo.github.io/lottocheckmate/?utm_source=yoyangmate&amp;utm_medium=footer&amp;utm_campaign=mate_family" target="_blank" rel="noopener" data-mf="lottocheckmate">로또체크메이트</a>
+    </nav>
+    <script>document.querySelectorAll('.mate-family a[data-mf]').forEach(function(a){a.addEventListener('click',function(){if(window.gtag){window.gtag('event','family_nav_click',{from_site:'yoyangmate',to_site:a.dataset.mf});}});});</script>
+    <!-- ▲ MATE_FAMILY_SNIPPET:yoyangmate ▲ -->
     <p class="footer-defensive" data-defensive-copy>요양메이트는 노인장기요양보험 관련 공공 정보 안내 및 장기요양기관·복지용구 사업소의 정보 비교를 돕는 플랫폼입니다. 의료기관(요양병원) 환자 소개·알선이나 법정 본인부담금의 할인·면제·페이백을 일절 제공·중개하지 않습니다. 계산 결과는 국민건강보험공단 2026년 고시(및 2027년 보건복지부 확정 발표) 기준 추정치이며, 실제 청구 금액은 이용 시간·수가·비급여 항목에 따라 달라집니다. 최종 자격과 비용은 국민건강보험공단(1577-1000) 및 해당 기관에서 직접 확인하십시오.</p>
     <p class="footer-legal">© 2026 요양메이트 (YoyangMate). 본 사이트는 공공 정보 안내 목적의 무료 서비스이며 의료·법률 자문이 아닙니다. · 문의·신고: 국민건강보험공단 1577-1000 · 관할 지자체 · 보건복지상담센터 129</p>
   </div>
